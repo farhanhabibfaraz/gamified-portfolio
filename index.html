@@ -1,0 +1,1061 @@
+<!doctype html>
+<!--
+  ============================================================================
+  GAMIFIED PORTFOLIO, a one-shot personal website template
+  ============================================================================
+  Play the game. Meet the person. Collect the prompts.
+
+  This is a complete personal website in ONE file, index.html. No build step,
+  no framework, no server. Open it, or host it free on GitHub Pages.
+
+  MAKE IT YOURS, edit these 7 places, nothing else is required:
+    1. <title> and the meta tags below it, your name and tagline
+    2. The headline in <section class="intro">, "Play the game, meet Faraz"
+    3. SITE, just below <script>, your name, WhatsApp and email
+    4. INTRO_FACTS, the 7 facts about you, one revealed per level
+    5. PROMPT_SETS, the 7 prompt gifts per occupation, or delete the
+       occupations you do not need
+    6. LEVEL_SCORES, how long each level lasts
+    7. GOOGLE_FORM_ID, only if you want the ebook form, or delete the
+       ebook box and the form will simply not show
+
+  The full guide is in README.md, the step-by-step is in
+  docs/GETTING_STARTED.md, and the one-shot AI prompt that does all of
+  this for you is in prompts/one-shot-prompt.md.
+
+  Live example, the site this template was built from:
+  https://farhanhabibfaraz.github.io/prompt-racer/
+  ============================================================================
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Prompt Racer, play the game, meet Faraz, collect prompts for free</title>
+<meta name="description" content="The personal website of Mohammad Farhan Habib Faraz, Senior Prompt Engineer and Prompt Team Lead at PowerinAI. A playable racing game, not a boring CV site. Drive 7 levels, meet Faraz one fact at a time, and unlock 7 copyable prompt gifts.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Prompt Racer, play the game, meet Faraz">
+<meta property="og:description" content="A gamified personal portfolio. Play 7 levels, meet the person behind the work, and collect 7 prompt gifts for free.">
+<meta property="og:image" content="assets/banner-1280x640.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Mohammad Farhan Habib Faraz","jobTitle":"Senior Prompt Engineer, Prompt Team Lead","worksFor":{"@type":"Organization","name":"PowerinAI"},"url":"https://farhanhabibfaraz.github.io/prompt-racer/","sameAs":["https://github.com/farhanhabibfaraz","https://dev.to/faraz_farhan_83ed23a154a2"]}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FAF8F4; --panel:#FFFFFF; --ink:#131418; --muted:#6B675E; --line:#E8E2D6;
+  --accent:#E8325A; --accent-dark:#B91C3E; --teal:#0E7A5F; --gold:#E9A100; --wa:#1FA855;
+  --gift-bg:#FFF7E8; --gift-line:#F0DFAE;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0E0F13; --panel:#17181E; --ink:#F5F1E8; --muted:#A39E93; --line:#26272F; --gift-bg:#1E1B12; --gift-line:#3A3320; }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.btn{font-family:"Plus Jakarta Sans",Manrope,sans-serif}
+button{min-height:44px;cursor:pointer}
+img{display:block;max-width:100%}
+a{color:inherit}
+
+/* Header */
+.topbar{max-width:1360px;margin:0 auto;padding:28px 32px 0;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.logo{font-family:"Plus Jakarta Sans",sans-serif;font-weight:800;font-size:22px;letter-spacing:-.02em}
+.logo span{color:var(--accent)}
+.badge{font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:600;letter-spacing:.08em;border:1px solid var(--line);background:var(--panel);padding:9px 14px;border-radius:999px;display:flex;align-items:center;gap:8px}
+.dot{width:8px;height:8px;border-radius:50%;background:#2FBF71}
+
+/* Intro — headline only, straight into the game */
+.intro{max-width:1360px;margin:0 auto;padding:22px 32px 4px}
+@media(max-width:900px){.intro{padding-top:18px}}
+.intro h1{font-size:clamp(30px,3.4vw,42px);line-height:1.05;letter-spacing:-.03em;margin:0 0 10px;font-weight:800}
+.intro h1 em{font-style:normal;color:var(--accent)}
+.intro p{color:var(--muted);font-size:15.5px;line-height:1.55;margin:0;max-width:640px}
+
+/* Layout */
+.wrap{max-width:1360px;margin:0 auto;padding:28px 32px 40px;display:grid;grid-template-columns:1.25fr .85fr;gap:32px;align-items:start}
+@media(max-width:980px){.wrap{grid-template-columns:1fr;padding:20px 18px 32px}.intro,.topbar{padding-left:18px;padding-right:18px}}
+
+/* Game */
+.game-shell{background:linear-gradient(160deg,#171A28,#0C0E15 55%,#090A10);border:1px solid rgba(255,255,255,.07);border-radius:24px;padding:16px;box-shadow:0 30px 70px rgba(15,10,30,.35),inset 0 1px 0 rgba(255,255,255,.08)}
+.hud{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+.hud div{background:#191C28;border-radius:14px;padding:12px 14px;color:#fff;min-width:0}
+.hud label{font-family:"JetBrains Mono",monospace;font-size:9.5px;letter-spacing:.12em;color:#fff;opacity:1;font-weight:600;display:block;margin-bottom:4px}
+.hud strong{font-family:"JetBrains Mono",monospace;font-size:18px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hud strong.small{font-size:14px;padding-top:3px}
+@media(max-width:560px){.hud{grid-template-columns:1fr 1fr}}
+.canvas-wrap{position:relative;border-radius:18px;overflow:hidden;background:#12151F;aspect-ratio:560/640;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),inset 0 -40px 60px rgba(0,0,0,.35)}
+canvas{width:100%;height:100%;display:block}
+.overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow:auto;padding:32px;background:linear-gradient(180deg,rgba(7,8,15,.45),rgba(7,8,15,.92));color:#fff;z-index:3}
+.overlay.hidden{display:none}
+.overlay h2{font-size:38px;line-height:1.02;margin:0 0 12px;letter-spacing:-.02em;font-weight:800}
+.overlay p{opacity:1;line-height:1.6;max-width:360px;margin:0 0 22px;font-size:15px;color:#fff}
+.level-kicker{font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:700;letter-spacing:.14em;color:#FFD93B;border:1px solid rgba(255,217,59,.45);background:rgba(255,217,59,.12);padding:7px 12px;border-radius:999px;margin-bottom:14px}
+.level-pause{width:100%;max-width:500px;display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:2px 0 18px;text-align:left;align-items:stretch}
+.level-card{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:16px 18px;backdrop-filter:blur(4px);height:100%;display:flex;flex-direction:column}
+.level-card.intro-side{border-color:rgba(255,217,59,.4);background:rgba(255,217,59,.07)}
+.level-card.gift-side{border-color:rgba(46,230,181,.4);background:rgba(46,230,181,.07);justify-content:flex-start}
+.level-card .lc-label{font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.13em;font-weight:700;color:#FFD93B;display:block;margin-bottom:8px}
+.level-card .lc-label.prompt-label{color:#2EE6B5}
+.level-card p{opacity:1;max-width:none;margin:0;font-size:14.5px;line-height:1.6;color:#fff}
+.level-card p a{color:#FFD93B;font-weight:700}
+.level-card b.prompt-title{font-family:"Plus Jakarta Sans",sans-serif;font-size:17px;line-height:1.4;display:block;color:#fff}
+.level-progress{grid-column:1/-1;font-family:"JetBrains Mono",monospace;font-size:11.5px;opacity:1;color:#fff;text-align:center;margin:0 !important;max-width:none !important}
+#levelOverlay{padding:28px 24px}
+#levelOverlay h2{font-size:32px;margin-bottom:6px}
+#levelOverlay .level-sub{margin-bottom:14px;font-size:14.5px}
+@media(max-width:520px){.level-pause{grid-template-columns:1fr}.level-card b.prompt-title{font-size:16px}#levelOverlay h2{font-size:27px}}
+.btn{border:0;border-radius:999px;padding:0 26px;font-weight:700;font-size:15px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn-primary{background:var(--accent);color:#fff;box-shadow:0 6px 0 var(--accent-dark)}
+.btn-primary:active{transform:translateY(3px);box-shadow:0 3px 0 var(--accent-dark)}
+.btn-wa{background:var(--wa);color:#fff;box-shadow:0 6px 0 #146C39;font-size:16px;padding:14px 28px}
+.btn-wa:active{transform:translateY(3px);box-shadow:0 3px 0 #146C39}
+.controls{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:12px}
+.controls button{border-radius:14px;border:0;background:#222635;color:#fff;font-size:15px;font-weight:700;padding:13px 6px;font-family:"Plus Jakarta Sans",sans-serif}
+.controls button:active{background:var(--accent)}
+.progress-label{display:flex;justify-content:space-between;margin-top:14px;color:#fff;font-family:"JetBrains Mono",monospace;font-size:11px;margin-top:8px;gap:8px;flex-wrap:wrap}
+.game-tools{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.game-tools button{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:0 18px;font-size:13px;font-weight:700;font-family:"Plus Jakarta Sans",sans-serif}
+
+/* Gift library — full prompts folded away, high-contrast when opened */
+.gift-card{background:var(--gift-bg);border:1px solid var(--gift-line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.gift-card .glabel{font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.12em;font-weight:700;color:#8A5E00}
+@media (prefers-color-scheme: dark){.gift-card .glabel{color:#E9C46A}}
+.gift-card-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.gift-card-head b{display:block;font-size:15px;margin-top:4px;font-family:"Plus Jakarta Sans",sans-serif;line-height:1.3;color:var(--ink)}
+.gift-card .copy-btn{margin-top:0;width:auto;flex-shrink:0;padding:0 18px;min-height:40px;font-size:13px}
+.gift-card details{border-top:1px dashed var(--gift-line);padding-top:9px}
+.gift-card summary{cursor:pointer;font-size:13px;font-weight:700;font-family:"Plus Jakarta Sans",sans-serif;color:var(--ink);min-height:32px;display:flex;align-items:center;list-style:none}
+.gift-card summary::-webkit-details-marker{display:none}
+.gift-card summary::after{content:"+";margin-left:auto;font-size:18px;line-height:1;color:var(--accent)}
+.gift-card details[open ] summary::after{content:"−"}
+.gift-card code{display:block;font-family:"JetBrains Mono",monospace;font-size:13.5px;font-weight:600;line-height:1.65;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:13px 14px;margin-top:6px;white-space:pre-wrap;word-break:break-word}
+.copy-btn{margin-top:12px;width:100%;background:#131418;color:#fff;border:0;border-radius:999px;font-weight:700;font-family:"Plus Jakarta Sans",sans-serif;font-size:14px}
+@media (prefers-color-scheme: dark){.copy-btn{background:#F5F1E8;color:#131418}}
+.copy-btn.copied{background:var(--teal);color:#fff}
+.gift-card.locked{background:var(--panel);border:1.5px dashed var(--line);box-shadow:none}
+.gift-card.locked .gift-card-head b{color:var(--muted)}
+.gift-card .lock-badge{display:inline-flex;align-items:center;gap:6px;flex-shrink:0;font-family:"JetBrains Mono",monospace;font-size:10.5px;font-weight:700;letter-spacing:.08em;color:var(--muted);border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:7px 11px}
+.gift-card .lock-badge svg{width:13px;height:13px;flex-shrink:0}
+.gift-card .unlock-badge{display:inline-flex;align-items:center;gap:6px;flex-shrink:0;font-family:"JetBrains Mono",monospace;font-size:10.5px;font-weight:700;letter-spacing:.08em;color:var(--teal);border:1px solid var(--teal);border-radius:999px;padding:7px 11px}
+.gift-lock-note{display:flex;align-items:center;gap:9px;border-top:1px dashed var(--line);padding-top:11px;color:var(--muted);font-size:13.5px;font-weight:600;line-height:1.45}
+.gift-lock-note svg{width:16px;height:16px;flex-shrink:0;color:var(--muted)}
+.gift-card .copy-btn:disabled{opacity:.45;cursor:not-allowed}
+.gift-unlock-count{font-family:"JetBrains Mono",monospace !important;font-size:12px !important;color:var(--muted)}
+/* Meet Faraz: intro facts revealed one per level */
+.facts{display:flex;flex-direction:column;gap:14px;margin-top:14px}
+.fact{border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:16px;padding:18px;background:var(--bg);box-shadow:0 12px 28px rgba(10,10,25,.16),0 2px 6px rgba(10,10,25,.10)}
+.fact .flabel{font-family:"JetBrains Mono",monospace;font-size:11.5px;letter-spacing:.12em;font-weight:700;color:var(--accent);display:block;margin-bottom:6px}
+.fact p{margin:0;font-size:16.5px;line-height:1.6;color:var(--ink)}
+@keyframes factPop{0%{opacity:0;transform:translateY(12px) scale(.95)}60%{opacity:1;transform:translateY(-3px) scale(1.015)}100%{opacity:1;transform:translateY(0) scale(1)}}
+.fact.pop{animation:factPop .5s cubic-bezier(.2,.9,.3,1.25) both}
+.fact a{color:var(--accent);font-weight:700;text-decoration:none;word-break:break-all}
+.fact a:hover{text-decoration:underline}
+.intro-count{font-family:"JetBrains Mono",monospace;font-size:11.5px;font-weight:700;color:var(--muted);white-space:nowrap}
+
+/* Sidebar */
+.side{display:flex;flex-direction:column;gap:24px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:22px}
+.card h3{margin:0 0 6px;font-size:20px;letter-spacing:-.01em;font-weight:800}
+.card>p{margin:0;color:var(--muted);line-height:1.55;font-size:14px}
+.wa-box{margin-top:14px;background:#EAF7EE;border:1px solid #BEE6CB;border-radius:14px;padding:16px;text-align:center;color:#14532D}
+@media (prefers-color-scheme: dark){.wa-box{background:#12241A;border-color:#1E4630;color:#D9F5E3}}
+.wa-box b{font-size:15px}
+.wa-box p{font-size:13px;margin:6px 0 12px}
+.wa-box .btn-wa{width:100%;box-shadow:none;padding:12px 18px;font-size:15px}
+.ebook-box{margin-top:14px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;text-align:left}
+.ebook-box b{font-size:15px;font-family:"Plus Jakarta Sans",sans-serif}
+.ebook-box p{font-size:13px;margin:6px 0 12px;color:var(--muted)}
+.ebook-form{display:flex;flex-direction:column;gap:9px}
+.ebook-form input{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;font-family:Manrope,sans-serif;font-size:14.5px;background:var(--bg);color:var(--ink);min-height:44px}
+.ebook-form input:focus{outline:2px solid var(--accent);outline-offset:1px}
+.ebook-form button{background:#131418;color:#fff;border:0;border-radius:999px;font-weight:700;font-family:"Plus Jakarta Sans",sans-serif;font-size:14.5px}
+.ebook-done{display:none;margin-top:12px;background:#EAF7EE;border:1px solid #BEE6CB;color:#14532D;border-radius:10px;padding:12px 14px;font-size:13.5px;line-height:1.55}
+@media (prefers-color-scheme: dark){.ebook-done{background:#12241A;border-color:#1E4630;color:#B9E8C8}}
+.ebook-done.show{display:block}
+.ebook-done.error{background:#FDECEC;border-color:#F3B8B8;color:#7F1D1D}
+@media (prefers-color-scheme: dark){.ebook-done.error{background:#2A1414;border-color:#5C2626;color:#F3B8B8}}
+.overlay .ebook-box{text-align:left;max-height:38vh;overflow:auto}
+@media(max-width:760px){#rewards{padding:0 18px 32px !important}}
+.rules{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px;font-size:13.5px}
+.rules div{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--bg);line-height:1.5}
+.rules b{display:block;margin-bottom:3px;font-family:"Plus Jakarta Sans",sans-serif}
+.rules span{color:var(--muted);font-size:12.5px}
+
+/* Occupation gate: everything blurred until an occupation is picked */
+body.gated{overflow:hidden}
+body.gated > *:not(.occ-gate){filter:blur(14px) saturate(.75);pointer-events:none;user-select:none}
+.occ-gate{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(10,10,18,.45);overflow:auto}
+.occ-gate.hidden{display:none}
+.occ-card{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:24px;padding:30px;max-width:520px;width:100%;box-shadow:0 30px 80px rgba(0,0,0,.45);margin:auto}
+.occ-card h2{font-size:28px;letter-spacing:-.02em;margin:0 0 8px;line-height:1.1}
+.occ-card>p{color:var(--muted);font-size:14.5px;line-height:1.55;margin:0 0 20px}
+.occ-options{display:flex;flex-direction:column;gap:10px}
+.occ-options button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;min-height:56px;color:var(--ink)}
+.occ-options button:hover,.occ-options button:focus-visible{border-color:var(--accent);outline:none}
+.occ-options b{font-family:"Plus Jakarta Sans",sans-serif;font-size:16px}
+.occ-options span{font-size:13px;color:var(--muted);line-height:1.4}
+.gift-set-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:16px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.gift-set-bar span{font-size:13.5px;font-weight:700;font-family:"Plus Jakarta Sans",sans-serif}
+.gift-set-bar button{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:0 16px;min-height:38px;font-size:13px;font-weight:700;font-family:"Plus Jakarta Sans",sans-serif}
+
+.toast{position:fixed;left:50%;transform:translateX(-50%) translateY(20px);bottom:22px;background:#131418;color:#fff;padding:13px 20px;border-radius:999px;font-family:"JetBrains Mono",monospace;font-size:13px;font-weight:700;opacity:0;pointer-events:none;transition:.3s;z-index:40;box-shadow:0 12px 32px rgba(0,0,0,.3);max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.footer{max-width:1360px;margin:0 auto;padding:0 32px 28px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:12px;font-family:"JetBrains Mono",monospace}
+@media(max-width:700px){.footer{padding:0 18px 24px}}
+</style>
+</head>
+<body class="gated">
+
+<div class="occ-gate" id="occGate" role="dialog" aria-modal="true" aria-labelledby="occTitle">
+  <div class="occ-card">
+    <h2 id="occTitle">What's your occupation?</h2>
+    <p>Pick one, and the seven prompts in this experience will be tailored to it. They start locked in your library below, and each one unlocks when you finish its level in the game.</p>
+    <div class="occ-options">
+      <button type="button" data-occ="student"><b>Student</b><span>CV creation, research, study material, summaries and exam prep</span></button>
+      <button type="button" data-occ="jobholder"><b>Job holder</b><span>Corporate prompts for everyday office work</span></button>
+      <button type="button" data-occ="business"><b>Business owner</b><span>Business analytics, niche selection, ROI, profitable products and Bangladesh sourcing</span></button>
+      <button type="button" data-occ="freelancer"><b>Freelancer / Creator</b><span>Winning proposals, gig pages, pricing, portfolio and client messages</span></button>
+      <button type="button" data-occ="homemaker"><b>Homemaker</b><span>Cooking ideas, interior ideas and parenting tips</span></button>
+      <button type="button" data-occ="retired"><b>Murobbi</b><span>Islamic topics, retirement investment and health tips</span></button>
+    </div>
+  </div>
+</div>
+
+<header class="topbar">
+  <div class="logo">Prompt<span> Racer</span></div>
+  <div class="badge"><span class="dot"></span> INTERACTIVE PROFILE</div>
+</header>
+
+<section class="intro">
+  <h1>Play the game, meet <em>Faraz</em>, collect prompts for free</h1>
+  <p>A short, easy drive. Finish the levels, get to know Faraz, and unlock seven prompts for your work, one per level, in the library below.</p>
+</section>
+
+<div class="wrap">
+  <!-- GAME -->
+  <section>
+    <div class="game-shell">
+      <div class="hud">
+        <div><label>SCORE</label><strong id="score">0</strong></div>
+        <div><label>LIVES</label><strong id="lives">♥♥♥</strong></div>
+        <div><label>LEVEL NOW</label><strong class="small" id="areaNow">Level 1</strong></div>
+      </div>
+
+      <div class="canvas-wrap" id="stage">
+        <canvas id="game" width="560" height="640"></canvas>
+
+        <div class="overlay" id="startOverlay">
+          <h2>Ready when you are</h2>
+          <p>A short, unhurried drive. Gather prompt tokens, give traffic room, and watch out for misinformation.</p>
+          <button class="btn btn-primary" id="startBtn">Start the drive</button>
+          <p style="margin:16px 0 0;font-size:12.5px;opacity:1">Arrow keys or swipe · Space for a short boost</p>
+        </div>
+
+        <div class="overlay hidden" id="levelOverlay" role="dialog" aria-modal="true" aria-labelledby="levelTitle">
+          <span class="level-kicker" id="levelKicker">LEVEL 1 CLEARED</span>
+          <h2 id="levelTitle">Level complete</h2>
+          <p class="level-sub">The drive is paused. Left, meet Faraz. Right, the prompt gift you just won. Read both, then continue.</p>
+          <div class="level-pause">
+            <div class="level-card intro-side">
+              <span class="lc-label" id="levelIntroLabel">MEET FARAZ</span>
+              <p id="levelIntroText"></p>
+            </div>
+            <div class="level-card gift-side">
+              <span class="lc-label prompt-label">PROMPT GIFT YOU WON</span>
+              <b class="prompt-title" id="levelPromptTitle"></b>
+            </div>
+            <p class="level-progress" id="levelProgress"></p>
+          </div>
+          <button class="btn btn-primary" id="continueBtn">Continue driving →</button>
+          <p style="margin:14px 0 0;font-size:12.5px;opacity:1">Press Space or Enter to continue</p>
+        </div>
+
+        <div class="overlay hidden" id="overOverlay">
+          <h2 id="overTitle">Stuck in traffic</h2>
+          <p id="overText">You scored 0 points.</p>
+          <div id="winReward"></div>
+          <button class="btn btn-primary" id="restartBtn" style="margin-top:18px">Drive again</button>
+        </div>
+
+      </div>
+
+      <div class="controls">
+        <button id="leftBtn" aria-label="Move left">← Left</button>
+        <button id="boostBtn" aria-label="Boost">Boost</button>
+        <button id="rightBtn" aria-label="Move right">Right →</button>
+      </div>
+
+      <div class="progress-label"><span id="comboText">COMBO x1</span><span>Gather tokens · Avoid traffic</span></div>
+    </div>
+
+    <div class="game-tools">
+      <button id="pauseBtn">Pause</button>
+      <button id="soundBtn">Sound: On</button>
+    </div>
+  </section>
+
+  <!-- SIDEBAR -->
+  <aside class="side">
+    <div class="card">
+      <h3>Meet Faraz</h3>
+      <p>His intro, revealed one piece at a time as you drive. <span class="intro-count" id="introCount">0 of 7 revealed</span></p>
+      <div class="facts" id="introFacts"></div>
+    </div>
+    <div class="card">
+      <h3>On the road</h3>
+      <div class="rules">
+        <div><b>Prompt token · +100</b><span>Pick up the green tokens along the road.</span></div>
+        <div><b>Tea break · +150</b><span>A cup of tea doubles points, briefly.</span></div>
+        <div><b>Traffic · −1 life</b><span>Rickshaws, CNGs and buses. Give them room.</span></div>
+        <div><b>Fake info · −1 life</b><span>Hallucination is the real enemy.</span></div>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<section style="max-width:1360px;margin:0 auto;padding:0 32px 40px" id="rewards">
+  <div class="card" style="padding:30px">
+    <div id="ebookSlot"></div>
+    <h3 style="margin-top:30px">Your prompt library</h3>
+    <p>Seven prompts, selected for your occupation. Every prompt starts locked. Finish its level in the game above to unlock it, then open it here and copy it for ChatGPT, Claude or Gemini.</p>
+    <div class="gift-set-bar"><span id="giftSetLabel">Prompt set: Job holder</span><span class="gift-unlock-count" id="giftUnlockLabel">0 of 7 unlocked</span><button type="button" id="changeOccBtn">Change occupation</button></div>
+    <div id="giftLibrary" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin-top:18px"></div>
+  </div>
+</section>
+
+<div class="footer"><span>Level 1 → Level 7</span><span>One drive, start to finish</span></div>
+<div class="toast" id="toast">Copied</div>
+
+<script>
+// ---------- SITE, make it yours: change these 3 lines and the finish
+// screen shows YOUR contact, not Faraz's. WhatsApp must be in
+// international format without the +, for example 8801670309328.
+var SITE = {
+  name: 'Faraz',
+  whatsapp: '01670309328',
+  email: 'fh.faraz@gmail.com',
+  waLink: 'https://wa.me/8801670309328'
+};
+
+// ---------- Data ----------
+var LEVELS=['Level 1','Level 2','Level 3','Level 4','Level 5','Level 6','Level 7'];
+var OCCUPATIONS=[
+ {id:'student', name:'Student'},
+ {id:'jobholder', name:'Job holder'},
+ {id:'business', name:'Business owner'},
+ {id:'freelancer', name:'Freelancer / Creator'},
+ {id:'homemaker', name:'Homemaker'},
+ {id:'retired', name:'Murobbi'}
+];
+var PROMPT_SETS={
+ student:[
+  {title:'Build a professional CV with this one-shot prompt', prompt:'Act as an expert CV writer. Build a clean, ATS-friendly CV from my details below. Use strong action verbs, one page only, with these sections: Contact, Summary, Education, Skills, Experience or Projects, Achievements. If a detail is missing, leave a clear [placeholder] for me to fill.\n\nMy details: [paste your education, skills, experience, achievements]'},
+  {title:'Research any topic deeply with this prompt', prompt:'Act as my research partner. Research the topic below and give me: 1) a simple overview in 5 lines, 2) the 7 most important points, explained briefly, 3) key terms and definitions, 4) common arguments for and against, 5) a short list of reliable sources I can read next.\n\nTopic: [your topic]'},
+  {title:'Find the best study material on any subject', prompt:'Act as my study librarian. For the subject below, find and organise the best study material: the top textbook chapters or topics in study order, free online resources (courses, videos, notes), past-paper style practice questions, and a one-page cheat sheet of the most important formulas and facts.\n\nSubject: [subject]  Level: [class / semester / exam name]'},
+  {title:'Summarize any chapter or lecture in minutes', prompt:'Summarize the study material below for a student. Give me: a 3-line summary, the key points as bullets, every important definition and date, and 5 questions a teacher is likely to ask from this, with short answers.\n\nMaterial: [paste your chapter, notes or lecture text]'},
+  {title:'Write any assignment or essay with this prompt', prompt:'Help me write a well-structured assignment on the topic below. First give me an outline, then write it section by section: introduction, main points with examples, and a conclusion. Keep the language natural, like a real student wrote it, and around [word count] words.\n\nTopic: [your topic]'},
+  {title:'Turn any topic into exam-ready flashcards', prompt:'Turn the topic below into 15 exam-ready flashcards. Each card: a short question on the front, a clear answer of 1 to 2 lines on the back. Cover definitions, key facts, comparisons and one tricky question teachers love to ask.\n\nTopic: [your topic]'},
+  {title:'Learn anything hard, explained simply', prompt:'Teach me the topic below like I am a beginner. Explain it in simple words with one real-life example, then test me with 3 questions, one at a time, and correct me gently when I am wrong. Go step by step, do not rush.\n\nTopic: [what you want to learn]'}
+ ],
+ jobholder:[
+  {title:'Summarize any document with this one-shot prompt', prompt:'Summarize the text below in 5 bullet points. Start with a one-line conclusion, then list the key facts, decisions, and action items with owners. Keep it under 150 words.\n\nText: [paste here]'},
+  {title:'Turn rough notes into clean meeting minutes', prompt:'Turn these rough notes into professional meeting minutes. Use these headings: Attendees, Decisions Made, Action Items (owner + deadline), Open Questions.\n\nNotes: [paste here]'},
+  {title:'Rewrite any draft into a sharp professional email', prompt:'Rewrite this draft as a clear, professional email. Tone: polite and confident. Under 120 words, with a clear subject line and one specific call to action.\n\nDraft: [paste here]'},
+  {title:'Make a professional headshot from your photo', prompt:'Create a professional corporate headshot from my photo. Studio lighting, clean dark background, smart blazer, natural skin, confident expression. Keep my face exactly the same. Photorealistic, high resolution.'},
+  {title:'Turn any topic into a ready presentation outline', prompt:'Turn this topic into a 7-slide presentation outline. For each slide: one headline, 3 short bullets, and one visual idea.\n\nTopic: [your topic]  Audience: [who it is for]'},
+  {title:'Get the key points from any long report, fast', prompt:'Explain this report like an executive summary. Find the 3 most important insights, 1 risk, and 1 clear recommendation. Plain English, no jargon.\n\nReport: [paste here]'},
+  {title:'Plan your whole workday from one task list', prompt:'Act as my executive assistant. Here is my task list: [paste]. Sort it by urgent vs important, estimate time for each task, and build a realistic plan for today, with breaks.'}
+ ],
+ business:[
+  {title:'Analyze your business numbers with this prompt', prompt:'Act as my business analyst. Here are my numbers for this month: [paste sales, costs, orders, ad spend]. Give me: 1) my real profit and margin, 2) which product or channel makes the most money, 3) where money is leaking, 4) 3 clear actions to grow profit next month. Use simple words, no jargon.'},
+  {title:'Pick a profitable niche with this prompt', prompt:'Act as a market researcher for Bangladesh. I want to start a business with a budget of [your budget] and skills in [your skills]. Suggest 5 niche ideas. For each: who the customer is, why demand is growing, how much competition exists, and the first product to launch. Rank them and tell me your top pick and why.'},
+  {title:'Check the ROI of any idea before you invest', prompt:'Act as my ROI calculator and honest advisor. Business idea: [describe it]. Investment needed: [amount]. Expected monthly sales: [amount]. Monthly costs: [list them]. Calculate: monthly profit, ROI percentage, and how many months to get my investment back. Then tell me the top 3 risks and whether you would invest your own money, and why.'},
+  {title:'Find profitable products to sell with this prompt', prompt:'Act as a product researcher for the Bangladesh market. Suggest 10 profitable products to sell online right now. For each: why it is trending, who buys it, a realistic buying price and selling price, expected margin, and how hard it is to source. End with your top 3 picks for a beginner with a small budget.'},
+  {title:'Source products from Bangladesh with this prompt', prompt:'Act as a sourcing expert for Bangladesh. I want to source this product: [product]. Tell me: 1) where in Bangladesh it is made or sold wholesale (markets, clusters, industrial areas), 2) what questions to ask suppliers, 3) typical minimum order quantities, 4) how to check quality before paying, 5) red flags of a bad supplier. Practical advice only.'},
+  {title:'Write sales copy that actually sells', prompt:'Act as my copywriter. Write Facebook ad copy and a product description for this product: [product name, price, main benefit]. Audience: [who buys it]. Write 3 versions: one emotional, one offer-based, one problem-solution. Short, punchy, in simple English with a clear call to action to order on WhatsApp or cash on delivery.'},
+  {title:'Make a 30-day marketing plan with this prompt', prompt:'Act as my marketing planner. My business sells [product or service] to [customers], budget [amount] per month. Build a 30-day marketing plan: what content to post each week, 5 ready post ideas, 2 offer ideas, and how to turn followers into buyers. Keep it realistic for one person to run.'}
+ ],
+ freelancer:[
+  {title:'Win any client with this proposal prompt', prompt:'Act as an expert freelance proposal writer. Write a short, winning proposal for this job post: [paste the job post]. My skills and experience: [your skills, past work, results]. Structure: 1) one line showing I understand their exact problem, 2) how I will solve it, step by step, 3) delivery time and what they receive, 4) one proof of past work, 5) a friendly closing with one clear question. Confident, no begging, under 200 words.'},
+  {title:'Turn your skills into a gig page that sells', prompt:'Act as a Fiverr and Upwork profile expert. Build my gig page for this service: [your service]. Include: 3 gig title options with strong keywords buyers search for, a description that starts with the client result, not me, 3 packages (basic, standard, premium) with clear deliverables and prices in USD, and 5 FAQ answers that remove buyer doubt. My experience: [your experience and past results].'},
+  {title:'Price any project with confidence with this prompt', prompt:'Act as my freelance pricing coach. Project: [describe the project]. Client type: [individual / small business / company, and their country if known]. My experience level: [beginner / intermediate / expert]. Hours it may take: [estimate]. Give me: a fair price range, how to present 3 package options so the middle one looks best, what to charge extra for (rush delivery, revisions, source files), and what to say when a client says the price is too high.'},
+  {title:'Build a portfolio that gets you hired with this prompt', prompt:'Act as my portfolio coach. I am a [your skill, for example designer, writer, video editor] and I have [describe your past work, or write: no clients yet]. Build my portfolio plan: which 5 pieces to show first and why, how to write a short case study for each one (problem, what I did, result), and if I have no clients yet, 3 sample projects I can create this week that look like real client work. End with the exact order to arrange everything.'},
+  {title:'Reply to any client message like a pro with this prompt', prompt:'Act as my client communication expert. A client sent me this message: [paste the message]. The situation is: [for example, they want extra revisions, a lower price, or a faster delivery]. Write my reply: polite, professional and firm where needed. Give me 2 versions, one soft and friendly, one firm and clear. Keep each under 80 words, ready to copy and send.'},
+  {title:'Get 30 days of content ideas to win clients', prompt:'Act as my content strategist. I am a freelancer or creator offering [your service] to [your target clients]. Give me a 30-day content plan for [platform: Facebook / LinkedIn / Instagram / YouTube]: one post or video idea per day, mixing proof of work, quick tips, before-and-after results, and personal stories. For the first 5 days, write the full hook line for each post so I can start today.'},
+  {title:'Turn one happy client into repeat work with this prompt', prompt:'Act as my client retention expert. I just delivered this project: [describe it] and the client is happy. Write me: 1) a delivery message that makes the work feel premium, 2) a polite message asking for a 5-star review, with the exact words, 3) a follow-up message for 2 weeks later that offers a related service without sounding pushy, 4) a referral request I can send after the review. Friendly, short, ready to copy.'}
+ ],
+ homemaker:[
+  {title:'Get a full week of meal ideas with this prompt', prompt:'Act as my family meal planner. Plan 7 days of breakfast, lunch and dinner for a Bangladeshi family of [number] people. Use seasonal, affordable ingredients, repeat no main dish twice, and finish with one shopping list for the whole week, grouped by market section.'},
+  {title:'Cook something great from what is in your kitchen', prompt:'Act as a home chef. These are the ingredients I have right now: [list them]. Suggest 3 dishes I can cook today, from quickest to most special. Give full steps, time needed, and one small tip to make each dish taste better. Family style, Bangladeshi taste.'},
+  {title:'Refresh any room with these interior ideas', prompt:'Act as an interior designer for a Bangladeshi home. Room: [which room], size: [small / medium / large], budget: [amount]. Give me: a colour palette, furniture arrangement ideas, lighting and curtain tips, and 5 low-cost changes that make the biggest difference. Everything must be easy to buy locally.'},
+  {title:'Get calm, practical parenting tips with this prompt', prompt:'Act as a kind, experienced parenting coach. My child is [age] and the situation is: [describe it, for example studies, screen time, behaviour]. Explain why this happens, what I can say and do today, what to avoid, and a simple 7-day plan to improve it gently, without shouting or punishment.'},
+  {title:'Help your child study smarter with this prompt', prompt:'Act as a patient tutor. Explain this topic to my child, who is in class [class]: [topic]. Use very simple words, one real-life example, and then ask 3 practice questions, one at a time, and praise and correct gently. Keep it fun and under 10 minutes.'},
+  {title:'Plan the monthly home budget with this prompt', prompt:'Act as my household budget planner. Monthly income: [amount]. Fixed costs: [rent, bills, school fees]. Family size: [number]. Build a simple monthly budget: essentials, food, savings, and a small amount for enjoyment. Then give me 5 realistic ways to cut waste without lowering our quality of life.'},
+  {title:'Organize your home room by room with this prompt', prompt:'Act as a home organizer. My home has these rooms: [list them]. Give me a room-by-room organizing plan: what to remove, how to arrange what stays, cheap storage ideas using things I already own, and a 15-minute daily routine to keep it tidy.'}
+ ],
+ retired:[
+  {title:'Learn any Islamic topic with sources with this prompt', prompt:'Act as a knowledgeable, respectful Islamic teacher. Explain the topic below using the Quran and authentic Hadith, with a reference for every point. Use simple, clear language, explain any Arabic terms, and end with one practical lesson I can apply in daily life.\n\nTopic: [for example, patience, gratitude, the rights of neighbours]'},
+  {title:'Ask any Islamic question, answered gently', prompt:'I have a question about Islam: [your question]. Answer with evidence from the Quran and Hadith, mention if scholars have different views, and keep the tone gentle and clear. If the question needs a qualified local scholar or mufti, please say so honestly.'},
+  {title:'Plan your retirement money safely with this prompt', prompt:'Act as a careful retirement finance guide for Bangladesh. My situation: savings of [amount], monthly expenses of [amount], [any pension or other income]. Explain my options in simple words: government savings certificates (sanchayapatra), bank deposits, and keeping an emergency fund. Show a safe sample plan, the risks of each option, and questions I must ask before investing anywhere. This is education, not financial advice.'},
+  {title:'Get daily health tips for your age with this prompt', prompt:'Act as a friendly health coach for a person aged [age] with [any conditions, or write none]. Give me a gentle daily routine: morning walk and light exercise plan, food tips for energy and digestion, sleep advice, and 3 habits to avoid. Keep everything safe and simple, and clearly say this does not replace a doctor.'},
+  {title:'Understand any medical report in simple words', prompt:'Explain this medical report to me in very simple words, like you are talking to a family member. Go line by line: what each value means, whether it is normal or needs attention, and what questions I should ask my doctor at the next visit.\n\nReport: [paste or type the report values]'},
+  {title:'Write a heartfelt message to family with this prompt', prompt:'Help me write a warm message to my [son / daughter / grandchild] for [occasion, or just to encourage them]. Tone: loving, wise and short. Give me 3 versions: one simple, one emotional, one with a small piece of life advice. English is fine.'},
+  {title:'Plan a peaceful, meaningful day with this prompt', prompt:'Plan one peaceful day for a retired person who enjoys [your interests]. Include: a calm morning routine with prayer and reflection, one light physical activity, one social activity, one learning activity, and a relaxing evening. Keep the pace slow, with rest built in.'}
+ ]
+};
+var currentOccupation='jobholder';
+var GIFTS=PROMPT_SETS[currentOccupation];
+var unlockedCount=0;
+var introRevealed=0;
+// Faraz's intro, revealed one fact per level as the drive progresses.
+// Order: profession, generative AI skills, content, training, then open
+// source and the book, with GitHub deliberately last of all.
+var INTRO_FACTS=[
+ {label:'THE JOB', short:'The job', text:'Senior Prompt Engineer and Prompt Team Lead at Powerin AI. Writing prompts is the day job, and so is leading the team that writes them.'},
+ {label:'GENERATIVE AI SKILLS', short:'Generative AI skills', text:'Builds prompt systems that work in any model, ChatGPT, Claude, Gemini and more: research, writing, images, documents and complete AI workflows, all driven by one well-made prompt.'},
+ {label:'CONTENT', short:'Content', text:'Creates content about AI and prompt engineering, including a long-running series of practical, hands-on posts on dev.to.'},
+ {label:'TRAINING', short:'Training', text:'A Generative AI Trainer. Teaches professionals and teams to get real work out of AI, in plain language, with prompts they keep and reuse.'},
+ {label:'OPEN SOURCE', short:'Open source', text:'Builds open-source prompt kits that anyone can pick up and use, among them an AI documentary workflow, a code-drawn animated shorts studio and a one-shot landing page generator.'},
+ {label:'THE BOOK', short:'The book', text:'Author of "Prompt to Professional", an ebook on prompting like a professional. A copy waits for you at the finish, in the rewards below.'},
+ {label:'GITHUB', short:'GitHub', text:'Everything he builds in the open lives on GitHub:', link:'https://github.com/farhanhabibfaraz', linkText:'github.com/farhanhabibfaraz'}
+];
+var LOCK_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>';
+// Level thresholds: each level needs more points than the one before,
+// so later levels last longer even though combos pay more late in the game.
+var LEVEL_SCORES=[350,800,1350,2000,2750,3600,4600], FINISH_SCORE=4600;
+// Final prize contact details are NOT shipped in this page in any form.
+// They must be delivered by a server-side action after a verified finish (server-backed build).
+
+// ---------- Copy ----------
+function copyPrompt(idx, btn){
+  if(idx>=unlockedCount){ showToast('Locked \u2014 finish '+LEVELS[idx]+' to unlock this prompt'); return; }
+  var text=GIFTS[idx].prompt;
+  function done(){
+    showToast('Copied: '+GIFTS[idx].title);
+    if(btn){ var old=btn.textContent; btn.textContent='Copied ✓'; btn.classList.add('copied'); setTimeout(function(){btn.textContent=old; btn.classList.remove('copied');},2000); }
+  }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done).catch(function(){ fallback(); });
+  } else fallback();
+  function fallback(){
+    var ta=document.createElement('textarea'); ta.value=text; ta.style.position='fixed'; ta.style.opacity='0';
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand('copy'); done(); }catch(e){ showToast('Copy failed, long-press the text to copy'); }
+    document.body.removeChild(ta);
+  }
+}
+
+// ---------- Ebook signup: posts to the Google Form backend ----------
+// Why a Google Form, not the old Apps Script web app: the web app rejected
+// anonymous POSTs ("You do not have permission"), while Google Forms
+// accepts anonymous submissions natively. A poller (Poll.gs in the Apps
+// Script project) reads new form responses, saves the visitor to the sheet
+// and emails the ebook. Fill in the four values below once the form is
+// created; until then the form shows a "not ready" message instead of
+// pretending to submit.
+// Method: fetch POST (mode 'no-cors') to the form's /formResponse URL.
+// The hidden-iframe POST was tried first, but in practice the response
+// never reached Google Forms even though the page showed success: the
+// iframe's load event also fires for an error page, so it could not be
+// trusted, and the submission itself was unreliable. A direct POST with
+// the same fields works (verified), and fetch sends exactly that POST.
+// The response is opaque, so success here means the request was sent;
+// the poller then saves the visitor and emails the ebook within ~5 min.
+var GOOGLE_FORM_ID='1FAIpQLSd9EioQ006rJ4f30cdyIMiDSaKwm4dU77fvd8NQNNXLMs_z8Q'; // e.g. '1FAIpQLS...'
+var FORM_ENTRY_NAME='entry.1270963020';
+var FORM_ENTRY_WHATSAPP='entry.271098510';
+var FORM_ENTRY_EMAIL='entry.390794850';
+
+function ebookFormHTML(){
+  return '<div class="ebook-box"><b>"Prompt to Professional", by Faraz</b><p>His ebook on prompting like a professional. Leave your name, WhatsApp number and email, and a copy will be sent to your email.</p><form class="ebook-form"><input type="text" name="readerName" placeholder="Your name" autocomplete="name" required><input type="tel" name="readerWhatsapp" placeholder="Your WhatsApp number" autocomplete="tel" inputmode="tel" required><input type="email" name="readerEmail" placeholder="Your email address" autocomplete="email" required><button type="submit">Request a copy</button></form><div class="ebook-done"></div></div>';
+}
+document.addEventListener('submit', function(e){
+  var form=e.target;
+  if(!form.classList || !form.classList.contains('ebook-form')) return;
+  e.preventDefault();
+  var name=form.readerName.value.trim(), whatsapp=(form.readerWhatsapp ? form.readerWhatsapp.value.trim() : ''), email=form.readerEmail.value.trim();
+  var waDigits=whatsapp.replace(/\D/g,'');
+  if(!name || !email || email.indexOf('@')<1){ showToast('Please add your name and a valid email'); return; }
+  if(!whatsapp || waDigits.length<10){ showToast('Please add a valid WhatsApp number'); return; }
+  var box=form.parentElement, done=box.querySelector('.ebook-done');
+  var btn=form.querySelector('button[type="submit"]');
+  function showError(){
+    done.innerHTML='<b>Sorry, that did not go through.</b><br>Your ebook could not be sent just now. Please check your connection and try again in a moment.';
+    done.classList.add('show'); done.classList.add('error');
+    if(btn){ btn.disabled=false; btn.textContent='Request a copy'; }
+    showToast('Ebook request failed, please try again');
+  }
+  // The Google Form is not configured yet: do not pretend to submit.
+  if(!GOOGLE_FORM_ID || GOOGLE_FORM_ID.indexOf('PASTE_')===0){
+    done.innerHTML='<b>Sorry, that did not go through.</b><br>Ebook signup is not ready yet. Please try again later.';
+    done.classList.add('show'); done.classList.add('error');
+    showToast('Ebook signup is not ready yet');
+    return;
+  }
+  done.classList.remove('show'); done.classList.remove('error');
+  if(btn){ btn.disabled=true; btn.textContent='Sending…'; }
+  var params=new URLSearchParams();
+  params.append(FORM_ENTRY_NAME, name);
+  params.append(FORM_ENTRY_WHATSAPP, whatsapp);
+  params.append(FORM_ENTRY_EMAIL, email);
+  var settled=false;
+  function showSent(){
+    if(settled) return; settled=true;
+    done.classList.remove('error');
+    done.innerHTML='<b>Thank you, '+name.replace(/</g,'&lt;')+'.</b><br>The ebook <b>"Prompt to Professional"</b> is on its way to <b>'+email.replace(/</g,'&lt;')+'</b>. Please check your inbox in a few minutes.';
+    done.classList.add('show');
+    if(btn){ btn.disabled=false; btn.textContent='Request a copy'; }
+    form.reset();
+    showToast('Ebook on its way to '+email);
+  }
+  function showFailed(){
+    if(settled) return; settled=true;
+    showError();
+  }
+  // If the request hangs, do not leave the visitor waiting forever.
+  setTimeout(showFailed, 30000);
+  fetch('https://docs.google.com/forms/d/e/'+GOOGLE_FORM_ID+'/formResponse', {
+    method:'POST', mode:'no-cors',
+    headers:{'Content-Type':'application/x-www-form-urlencoded'},
+    body:params.toString()
+  }).then(showSent, showFailed);
+});
+
+// ---------- Meet Faraz: intro facts, one revealed per level ----------
+function renderIntro(){
+  var box=document.getElementById('introFacts');
+  if(!box) return;
+  box.innerHTML='';
+  INTRO_FACTS.forEach(function(f,i){
+    // Unrevealed facts stay invisible: nothing is shown for them until
+    // their level is finished, then they appear. No locked placeholder.
+    if(i>=introRevealed) return;
+    var d=document.createElement('div');
+    d.className='fact'+(i===introRevealed-1?' pop':'');
+    var html='<span class="flabel">'+f.label+'</span><p>'+f.text+'</p>';
+    if(f.link) html='<span class="flabel">'+f.label+'</span><p>'+f.text+' <a href="'+f.link+'" target="_blank" rel="noopener">'+f.linkText+'</a></p>';
+    d.innerHTML=html;
+    box.appendChild(d);
+  });
+  var c=document.getElementById('introCount');
+  if(c) c.textContent=introRevealed+' of 7 revealed';
+}
+function revealIntro(upto, silent){
+  if(upto<=introRevealed) return;
+  var fresh=INTRO_FACTS[upto-1];
+  introRevealed=upto;
+  renderIntro();
+  if(fresh && !silent) setTimeout(function(){ showToast('Meet Faraz: '+fresh.short+' revealed, see the sidebar'); },2700);
+}
+function showLevelPause(){
+  var promptIdx=unlockedCount-1;
+  if(promptIdx<0) promptIdx=0;
+  if(promptIdx>6) promptIdx=6;
+  var gift=GIFTS[promptIdx];
+  var fact=INTRO_FACTS[promptIdx];
+  document.getElementById('levelKicker').textContent=LEVELS[promptIdx].toUpperCase()+' CLEARED · GAME PAUSED';
+  document.getElementById('levelTitle').textContent='Level '+(promptIdx+1)+' complete';
+  document.getElementById('levelIntroLabel').textContent='MEET FARAZ · '+fact.label;
+  document.getElementById('levelIntroText').innerHTML=fact.text.replace(/</g,'&lt;')+(fact.link?' <a href="'+fact.link+'" target="_blank" rel="noopener">'+fact.linkText+'</a>':'');
+  document.getElementById('levelPromptTitle').textContent=gift ? gift.title : '';
+  document.getElementById('levelProgress').textContent=unlockedCount+' of 7 prompts unlocked · Full prompt is now open in your library below';
+  state='levelpause';
+  document.getElementById('levelOverlay').classList.remove('hidden');
+  var cb=document.getElementById('continueBtn');
+  if(cb) setTimeout(function(){ try{ cb.focus(); }catch(e){} },60);
+  beep(880,0.12,'sine',0.07); setTimeout(function(){ beep(1174,0.14,'sine',0.07); },110);
+}
+function resumeFromLevelPause(){
+  if(state!=='levelpause') return;
+  document.getElementById('levelOverlay').classList.add('hidden');
+  state='playing';
+  showToast('Back on the road · '+LEVELS[areaIdx]);
+  bell();
+}
+
+// ---------- Visible rewards + gift library (full prompts folded away) ----------
+document.getElementById('ebookSlot').innerHTML=ebookFormHTML();
+renderIntro();
+function renderGiftLibrary(){
+  var lib=document.getElementById('giftLibrary');
+  lib.innerHTML='';
+  GIFTS.forEach(function(g,i){
+    var d=document.createElement('div');
+    var unlocked=i<unlockedCount;
+    if(unlocked){
+      d.className='gift-card';
+      d.innerHTML='<div class="gift-card-head"><div><span class="glabel">PROMPT 0'+(i+1)+' · '+LEVELS[i].toUpperCase()+' · UNLOCKED</span><b>'+g.title+'</b></div><button class="copy-btn" data-lib-copy="'+i+'">Copy</button></div><details><summary>View full prompt</summary><code>'+g.prompt.replace(/</g,'&lt;')+'</code></details>';
+    } else {
+      d.className='gift-card locked';
+      d.setAttribute('aria-label','Locked prompt '+(i+1)+'. Finish '+LEVELS[i]+' to unlock.');
+      d.innerHTML='<div class="gift-card-head"><div><span class="glabel">PROMPT 0'+(i+1)+' · '+LEVELS[i].toUpperCase()+'</span><b>'+g.title+'</b></div><span class="lock-badge">'+LOCK_SVG+'LOCKED</span></div><div class="gift-lock-note">'+LOCK_SVG+'<span>Locked &mdash; play to unlock. Finish '+LEVELS[i]+' in the game and this prompt will open here to view and copy.</span></div><button class="copy-btn" disabled aria-disabled="true">Locked</button>';
+    }
+    lib.appendChild(d);
+  });
+  lib.querySelectorAll('[data-lib-copy]').forEach(function(b){
+    b.onclick=function(){ copyPrompt(parseInt(b.getAttribute('data-lib-copy'),10), b); };
+  });
+  var unlockLabel=document.getElementById('giftUnlockLabel');
+  if(unlockLabel) unlockLabel.textContent=unlockedCount+' of 7 unlocked'+(unlockedCount<7?' · Play to unlock the rest':'');
+  var occ=null;
+  OCCUPATIONS.forEach(function(o){ if(o.id===currentOccupation) occ=o; });
+  if(occ){
+    document.getElementById('giftSetLabel').textContent='Prompt set: '+occ.name;
+    var gm=document.getElementById('giftMeta'); if(gm) gm.textContent='7 '+occ.name.toLowerCase()+' prompts, tailored to you';
+  }
+}
+renderGiftLibrary();
+
+// ---------- Occupation gate: page stays blurred until one is picked ----------
+function setOccupation(id){
+  if(!PROMPT_SETS[id]) return;
+  currentOccupation=id;
+  GIFTS=PROMPT_SETS[id];
+  renderGiftLibrary();
+  document.body.classList.remove('gated');
+  document.getElementById('occGate').classList.add('hidden');
+  var occ=null;
+  OCCUPATIONS.forEach(function(o){ if(o.id===id) occ=o; });
+  if(occ) showToast(occ.name+' prompt set ready, your library is below');
+}
+document.querySelectorAll('.occ-options button').forEach(function(b){
+  b.onclick=function(){ setOccupation(b.getAttribute('data-occ')); };
+});
+document.getElementById('changeOccBtn').onclick=function(){
+  document.body.classList.add('gated');
+  document.getElementById('occGate').classList.remove('hidden');
+  window.scrollTo(0,0);
+};
+
+// ---------- Game (a touch faster, still roomy and easy) ----------
+var canvas=document.getElementById('game'), ctx=canvas.getContext('2d');
+var W=560, H=640, laneX=[150,280,410];
+var BASE_SPEED=2.35;
+var state='idle', score=0, areaIdx=0, lives=3, combo=1, streak=0, frame=0, finished=false;
+var speed=BASE_SPEED, boost=0, invuln=0, shake=0;
+var playerLane=1, playerX=280, items=[], particles=[], roadOffset=0, spawnTimer=60;
+var soundOn=true, audioCtx=null;
+var goodWords=['PROMPT','CONTEXT','ROLE','SYSTEM','FEW-SHOT','TONE','EXAMPLE'];
+var signWords=[['TEA','🍵','#FF5CA8'],['CITY','🌆','#38BDF8'],['BIRIYANI','🍛','#FFC91A'],['BOOKS','📚','#7CFF6B'],['RICKSHAW','🛺','#FF7AC8'],['FUCHKA','🥟','#3BE0C8']];
+var scenery=[];
+var rain=[]; for(var i=0;i<42;i++) rain.push({x:Math.random()*W, y:Math.random()*H, l:9+Math.random()*10, s:6+Math.random()*5});
+var els={score:document.getElementById('score'), lives:document.getElementById('lives'), area:document.getElementById('areaNow'), combo:document.getElementById('comboText')};
+
+function beep(f,d,type,v){ if(!soundOn) return; try{ if(!audioCtx) audioCtx=new (window.AudioContext||window.webkitAudioContext)(); if(audioCtx.state==='suspended') audioCtx.resume(); var o=audioCtx.createOscillator(), g=audioCtx.createGain(); o.type=type||'sine'; o.frequency.value=f; g.gain.value=v||0.06; o.connect(g); g.connect(audioCtx.destination); o.start(); g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime+d); o.stop(audioCtx.currentTime+d); }catch(e){} }
+function bell(){ beep(1560,0.09,'sine',0.07); }
+function showToast(m){ var t=document.getElementById('toast'); t.textContent=m; t.classList.add('show'); setTimeout(function(){ t.classList.remove('show'); },2300); }
+function updateHUD(){
+  els.score.textContent=score;
+  els.lives.textContent='♥'.repeat(lives)+'♡'.repeat(Math.max(0,3-lives));
+  els.area.textContent=LEVELS[areaIdx];
+  els.combo.textContent='COMBO x'+combo+(boost>0?' · BOOST':'');
+}
+function areaCheck(){
+  if(state!=='playing') return;
+  var passed=0; for(var li=0; li<LEVEL_SCORES.length; li++){ if(score>=LEVEL_SCORES[li]) passed++; }
+  var na=Math.min(6, passed);
+  var newlyUnlocked=Math.min(7, passed);
+  var didUnlock=newlyUnlocked>unlockedCount;
+  if(didUnlock) unlockedCount=newlyUnlocked;
+  var reached=false;
+  if(na>areaIdx){
+    areaIdx=na; speed=BASE_SPEED+areaIdx*0.1;
+    reached=true;
+  }
+  if(reached) revealIntro(areaIdx+1, true);
+  if(didUnlock) renderGiftLibrary();
+  updateHUD();
+  if(score>=FINISH_SCORE && !finished){
+    finished=true; unlockedCount=7; renderGiftLibrary(); revealIntro(7, true); updateHUD();
+    document.getElementById('levelOverlay').classList.add('hidden');
+    state='over';
+    var lastFact=INTRO_FACTS[6], lastGift=GIFTS[6];
+    document.getElementById('overTitle').textContent='You finished the drive';
+    document.getElementById('overText').innerHTML='Final score <b>'+score+'</b>. You finished the whole drive.';
+    document.getElementById('winReward').innerHTML='<div class="level-pause" style="margin-bottom:14px"><div class="level-card intro-side"><span class="lc-label">MEET FARAZ · '+lastFact.label+'</span><p>'+lastFact.text.replace(/</g,'&lt;')+' <a href="'+lastFact.link+'" target="_blank" rel="noopener">'+lastFact.linkText+'</a></p></div><div class="level-card gift-side"><span class="lc-label prompt-label">PROMPT GIFT YOU WON</span><b class="prompt-title">'+(lastGift?lastGift.title:'')+'</b></div></div><div class="wa-box" style="text-align:left;margin-top:0"><b>🔓 WhatsApp number unlocked. Connect with '+SITE.name+'</b><p>WhatsApp: <b>'+SITE.whatsapp+'</b><br>Email: <b>'+SITE.email+'</b></p><a class="btn btn-wa" href="'+SITE.waLink+'" target="_blank" rel="noopener">Chat on WhatsApp</a></div>';
+    document.getElementById('overOverlay').classList.remove('hidden');
+    return;
+  }
+  if(didUnlock){
+    showLevelPause();
+  } else if(reached){
+    showToast('Reached '+LEVELS[areaIdx]);
+  }
+}
+function spawn(){
+  var lane=Math.floor(Math.random()*3);
+  var r=Math.random(), type, label;
+  if(r<0.55){ type='good'; label=goodWords[Math.floor(Math.random()*goodWords.length)]; }
+  else if(r<0.67){ type='cha'; label='TEA'; }
+  else if(r<0.79){ type='rickshaw'; label='Rickshaw'; }
+  else if(r<0.87){ type='cng'; label='CNG'; }
+  else if(r<0.95){ type='bad'; label='FAKE'; }
+  else { type='bus'; label='Bus'; }
+  items.push({lane:lane, x:laneX[lane], y:-56, type:type, label:label});
+  if(Math.random()<0.35){ var s=signWords[Math.floor(Math.random()*signWords.length)]; scenery.push({side:Math.random()<0.5?0:1, y:-60, txt:s[0], emo:s[1], col:s[2]}); }
+}
+function burst(x,y,c){ for(var i=0;i<12;i++) particles.push({x:x,y:y,vx:(Math.random()-0.5)*5,vy:(Math.random()-0.5)*5-2,life:20,color:c,r:Math.random()*3.5+2}); }
+function startGame(){
+  score=0; areaIdx=0; lives=3; combo=1; streak=0; items=[]; particles=[]; scenery=[]; speed=BASE_SPEED; boost=0; invuln=0; playerLane=1; state='playing'; finished=false;
+  document.getElementById('startOverlay').classList.add('hidden');
+  document.getElementById('overOverlay').classList.add('hidden');
+  var lo=document.getElementById('levelOverlay'); if(lo) lo.classList.add('hidden');
+  var pb=document.getElementById('pauseBtn'); if(pb) pb.textContent='Pause';
+  document.getElementById('winReward').innerHTML='';
+  if(introRevealed<1){ introRevealed=1; renderIntro(); }
+  updateHUD(); showToast('Level 1, gather tokens and give traffic room'); bell();
+}
+function gameOver(){
+  var lo2=document.getElementById('levelOverlay'); if(lo2) lo2.classList.add('hidden');
+  state='over';
+  document.getElementById('overTitle').textContent='Stuck in traffic';
+  document.getElementById('overText').innerHTML='Score <b>'+score+'</b> · You reached <b>'+LEVELS[areaIdx]+'</b>.<br>Drive again and try to finish the whole drive.'+(unlockedCount>0?'<br>'+unlockedCount+' prompt'+(unlockedCount===1?'':'s')+' you unlocked '+(unlockedCount===1?'is':'are')+' open in your library below.':'');
+  document.getElementById('winReward').innerHTML='';
+  document.getElementById('overOverlay').classList.remove('hidden');
+}
+function hitItem(it){
+  var py=545;
+  if(it.type==='good' || it.type==='cha'){
+    var pts=(it.type==='cha'?150:100)*combo*(boost>0?2:1);
+    score+=pts; streak++;
+    if(it.type==='cha'){ boost=80; showToast('Tea break, double points, briefly'); }
+    if(streak>=5 && combo<4){ combo++; streak=0; showToast('Combo x'+combo); }
+    burst(it.x, py-24, it.type==='cha'?'#FFC91A':'#00E5B0');
+    beep(it.type==='cha'?980:660, 0.1, 'sine', 0.08);
+    areaCheck();
+  } else {
+    if(invuln>0) return;
+    lives--; streak=0; combo=1; invuln=110; shake=10;
+    burst(playerX, py, '#FF2E4D'); beep(200,0.2,'square',0.05);
+    showToast(it.type==='bad' ? 'Fake info, minus one life' : 'Traffic hit, minus one life');
+    updateHUD(); if(lives<=0) gameOver();
+  }
+}
+function shadow3D(w,h,dy,a){ ctx.save(); ctx.fillStyle='rgba(0,0,0,'+(a||0.45)+')'; ctx.shadowColor='rgba(0,0,0,.6)'; ctx.shadowBlur=10; ctx.beginPath(); ctx.ellipse(5,(dy||8),w,h,0,0,Math.PI*2); ctx.fill(); ctx.restore(); }
+function box3D(x,y,w,h,r,top,side,lift){
+  lift=lift||5;
+  ctx.fillStyle=side; ctx.beginPath(); ctx.roundRect(x,y-lift+lift,w,h,r); ctx.fill();
+  ctx.fillStyle=side; ctx.beginPath(); ctx.roundRect(x,y+2,w,h,r); ctx.fill();
+  var g=ctx.createLinearGradient(x,y-lift,x+w,y-lift);
+  g.addColorStop(0,top); g.addColorStop(.5,'#FFFFFF22'); g.addColorStop(.52,top); g.addColorStop(1,top);
+  ctx.fillStyle=top; ctx.beginPath(); ctx.roundRect(x,y-lift,w,h,r); ctx.fill();
+  ctx.fillStyle='rgba(255,255,255,.20)'; ctx.beginPath(); ctx.roundRect(x+3,y-lift+2,w-6,h*0.36,r); ctx.fill();
+  ctx.strokeStyle='rgba(255,255,255,.28)'; ctx.lineWidth=1; ctx.beginPath(); ctx.roundRect(x+.5,y-lift+.5,w-1,h-1,r); ctx.stroke();
+}
+function drawPlayer(x,y){
+  ctx.save(); ctx.translate(x,y);
+  if(invuln>0 && Math.floor(frame/5)%2===0) ctx.globalAlpha=0.35;
+  // headlight beams on wet road
+  ctx.save(); ctx.globalCompositeOperation='lighter';
+  var beam=ctx.createLinearGradient(0,-52,0,-190);
+  beam.addColorStop(0,'rgba(255,240,170,.20)'); beam.addColorStop(1,'rgba(255,240,170,0)');
+  ctx.fillStyle=beam;
+  ctx.beginPath(); ctx.moveTo(-20,-48); ctx.lineTo(-38,-188); ctx.lineTo(-4,-188); ctx.closePath(); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(20,-48); ctx.lineTo(38,-188); ctx.lineTo(4,-188); ctx.closePath(); ctx.fill();
+  // underglow
+  var ug=ctx.createRadialGradient(0,0,4,0,0,58); ug.addColorStop(0,'rgba(255,46,126,.34)'); ug.addColorStop(1,'rgba(255,46,126,0)');
+  ctx.fillStyle=ug; ctx.beginPath(); ctx.ellipse(0,4,52,64,0,0,Math.PI*2); ctx.fill();
+  ctx.restore();
+  shadow3D(36,52,10,.5);
+  // wheels, sticking out with hubs
+  ctx.fillStyle='#0A0A0E';
+  [[-33,-34],[25,-34],[-33,26],[25,26]].forEach(function(p){ ctx.beginPath(); ctx.roundRect(p[0],p[1],9,20,4); ctx.fill(); ctx.fillStyle='#3A3F4E'; ctx.beginPath(); ctx.arc(p[0]+4.5,p[1]+10,2.6,0,Math.PI*2); ctx.fill(); ctx.fillStyle='#0A0A0E'; });
+  // body: extruded side then metallic top
+  ctx.fillStyle='#7A1038'; ctx.beginPath(); ctx.roundRect(-28,-46,56,100,17); ctx.fill();
+  var g=ctx.createLinearGradient(-28,0,28,0); g.addColorStop(0,'#00914A'); g.addColorStop(.34,'#25B85C'); g.addColorStop(.5,'#FFD21F'); g.addColorStop(.66,'#FFB300'); g.addColorStop(1,'#E91E63');
+  ctx.fillStyle=g; ctx.beginPath(); ctx.roundRect(-28,-52,56,100,17); ctx.fill();
+  ctx.strokeStyle='rgba(0,0,0,.35)'; ctx.lineWidth=1.2; ctx.stroke();
+  // glossy sweep
+  ctx.save(); ctx.beginPath(); ctx.roundRect(-28,-52,56,100,17); ctx.clip();
+  var sw=ctx.createLinearGradient(-30,-52,26,48); sw.addColorStop(0,'rgba(255,255,255,.34)'); sw.addColorStop(.38,'rgba(255,255,255,.05)'); sw.addColorStop(.62,'rgba(255,255,255,0)'); sw.addColorStop(1,'rgba(0,0,0,.20)');
+  ctx.fillStyle=sw; ctx.fillRect(-28,-52,56,100);
+  ctx.fillStyle='rgba(0,0,0,.16)'; ctx.fillRect(-28,18,56,2); ctx.fillRect(-28,-14,56,1.4);
+  ctx.restore();
+  // cabin / roof with depth
+  ctx.fillStyle='#0B0D13'; ctx.beginPath(); ctx.roundRect(-20,-24,40,44,11); ctx.fill();
+  var rg2=ctx.createLinearGradient(-20,-28,20,-28); rg2.addColorStop(0,'#232838'); rg2.addColorStop(.5,'#39415A'); rg2.addColorStop(1,'#171B28');
+  ctx.fillStyle=rg2; ctx.beginPath(); ctx.roundRect(-20,-28,40,44,11); ctx.fill();
+  ctx.strokeStyle='rgba(160,220,255,.35)'; ctx.lineWidth=1; ctx.stroke();
+  // windshield with diagonal shine
+  var wg=ctx.createLinearGradient(-17,-26,17,-8); wg.addColorStop(0,'#AEEBFF'); wg.addColorStop(.55,'#4E9CC4'); wg.addColorStop(1,'#1D4E6B');
+  ctx.fillStyle=wg; ctx.beginPath(); ctx.roundRect(-16,-25,32,15,6); ctx.fill();
+  ctx.fillStyle='rgba(255,255,255,.55)'; ctx.beginPath(); ctx.moveTo(-12,-25); ctx.lineTo(-3,-25); ctx.lineTo(-10,-10); ctx.lineTo(-16,-10); ctx.closePath(); ctx.fill();
+  // rear window
+  ctx.fillStyle='#12202E'; ctx.beginPath(); ctx.roundRect(-15,7,30,9,4); ctx.fill();
+  ctx.fillStyle='rgba(174,235,255,.35)'; ctx.fillRect(-15,7,30,3);
+  // mirrors
+  ctx.fillStyle='#11131A'; ctx.beginPath(); ctx.roundRect(-33,-20,7,10,3); ctx.fill(); ctx.beginPath(); ctx.roundRect(26,-20,7,10,3); ctx.fill();
+  ctx.fillStyle='#9ADFFF'; ctx.fillRect(-31.5,-18,4,5); ctx.fillRect(27.5,-18,4,5);
+  // racing dots + plate
+  ctx.fillStyle='rgba(255,255,255,.92)'; [[-18,28],[0,36],[18,28],[-9,43],[9,43]].forEach(function(p){ ctx.beginPath(); ctx.arc(p[0],p[1],2.8,0,Math.PI*2); ctx.fill(); });
+  ctx.fillStyle='#F4F4F0'; ctx.beginPath(); ctx.roundRect(-11,20,22,8,2); ctx.fill();
+  ctx.fillStyle='#222'; ctx.font='700 5.5px "JetBrains Mono",monospace'; ctx.textAlign='center'; ctx.fillText('RACER',0,26);
+  // headlights + tail lights with glow
+  ctx.save(); ctx.shadowColor='#FFF3A0'; ctx.shadowBlur=12; ctx.fillStyle='#FFF6A0';
+  ctx.beginPath(); ctx.arc(-17,-49,5,0,Math.PI*2); ctx.arc(17,-49,5,0,Math.PI*2); ctx.fill(); ctx.restore();
+  ctx.save(); ctx.shadowColor='#FF2040'; ctx.shadowBlur=10; ctx.fillStyle='#FF3355';
+  ctx.beginPath(); ctx.roundRect(-21,44,13,5,2); ctx.fill(); ctx.beginPath(); ctx.roundRect(8,44,13,5,2); ctx.fill(); ctx.restore();
+  ctx.restore();
+}
+function drawRickshaw(x,y){
+  ctx.save(); ctx.translate(x,y); shadow3D(42,30,8,.45);
+  ctx.fillStyle='#0A0A0E'; [[-46,-16],[36,-16],[-46,14],[36,14]].forEach(function(p){ ctx.beginPath(); ctx.roundRect(p[0],p[1],10,16,4); ctx.fill(); });
+  box3D(-44,-30,88,58,12,'#C2185B','#6E0F33',5);
+  // canopy, raised and curved
+  ctx.fillStyle='#7A0E3C'; ctx.beginPath(); ctx.roundRect(-40,-32,80,30,13); ctx.fill();
+  var cg=ctx.createLinearGradient(-40,0,40,0); cg.addColorStop(0,'#FF5CA8'); cg.addColorStop(.5,'#FF8FC2'); cg.addColorStop(1,'#E84393');
+  ctx.fillStyle=cg; ctx.beginPath(); ctx.roundRect(-40,-37,80,30,13); ctx.fill();
+  ctx.fillStyle='rgba(255,255,255,.35)'; ctx.beginPath(); ctx.roundRect(-34,-35,68,8,4); ctx.fill();
+  ctx.fillStyle='#FFE9F4'; ctx.beginPath(); ctx.roundRect(-30,-16,60,13,5); ctx.fill();
+  ctx.fillStyle='#FFFFFF'; ctx.font='700 8px Manrope,sans-serif'; ctx.textAlign='center'; ctx.fillText('RICKSHAW',0,-7);
+  ctx.fillStyle='#FFD93B'; ctx.beginPath(); ctx.arc(-14,12,7,0,Math.PI*2); ctx.arc(14,12,7,0,Math.PI*2); ctx.fill();
+  ctx.fillStyle='#7A5B00'; ctx.font='10px sans-serif'; ctx.textAlign='center'; ctx.fillText('✿',-14,16); ctx.fillText('✿',14,16);
+  ctx.fillStyle='#FFF3B0'; ctx.font='700 10px Manrope,sans-serif'; ctx.fillText('Rickshaw',0,25);
+  ctx.restore();
+}
+function drawCNG(x,y){
+  ctx.save(); ctx.translate(x,y); shadow3D(40,28,8,.45);
+  ctx.fillStyle='#0A0A0E'; [[-44,-14],[34,-14],[-44,12],[34,12]].forEach(function(p){ ctx.beginPath(); ctx.roundRect(p[0],p[1],10,15,4); ctx.fill(); });
+  box3D(-42,-28,84,56,13,'#1E7A3C','#0C3D1E',5);
+  var cg=ctx.createLinearGradient(-18,-24,18,-2); cg.addColorStop(0,'#BDF3FF'); cg.addColorStop(1,'#2E6E8E');
+  ctx.fillStyle=cg; ctx.beginPath(); ctx.roundRect(-17,-24,34,17,6); ctx.fill();
+  ctx.fillStyle='rgba(255,255,255,.5)'; ctx.beginPath(); ctx.moveTo(-12,-24); ctx.lineTo(-4,-24); ctx.lineTo(-10,-7); ctx.lineTo(-15,-7); ctx.closePath(); ctx.fill();
+  ctx.fillStyle='#0E2B18'; ctx.beginPath(); ctx.roundRect(-15,-4,30,15,5); ctx.fill();
+  ctx.save(); ctx.shadowColor='#FFF3A0'; ctx.shadowBlur=9; ctx.fillStyle='#FFF6A0'; ctx.beginPath(); ctx.arc(-13,-27,3.6,0,Math.PI*2); ctx.arc(13,-27,3.6,0,Math.PI*2); ctx.fill(); ctx.restore();
+  ctx.fillStyle='#C9F7D8'; ctx.font='700 10px Manrope,sans-serif'; ctx.textAlign='center'; ctx.fillText('CNG',0,22);
+  ctx.restore();
+}
+function drawBus(x,y){
+  ctx.save(); ctx.translate(x,y); shadow3D(45,32,9,.5);
+  ctx.fillStyle='#0A0A0E'; [[-48,-20],[38,-20],[-48,16],[38,16]].forEach(function(p){ ctx.beginPath(); ctx.roundRect(p[0],p[1],10,17,4); ctx.fill(); });
+  box3D(-46,-32,92,64,10,'#C78F00','#6E5000',6);
+  var wg=ctx.createLinearGradient(-38,-28,38,-28); wg.addColorStop(0,'#9ADFFF'); wg.addColorStop(1,'#3E7CA6');
+  ctx.fillStyle=wg; ctx.beginPath(); ctx.roundRect(-38,-28,76,13,5); ctx.fill();
+  ctx.fillStyle='rgba(255,255,255,.4)'; ctx.fillRect(-38,-28,76,4);
+  ctx.fillStyle='#FFF3B0'; for(var i=0;i<5;i++){ ctx.beginPath(); ctx.roundRect(-38+i*16,-9,12,11,2); ctx.fill(); }
+  ctx.fillStyle='#FFE9A8'; ctx.fillRect(-46,8,92,3);
+  ctx.save(); ctx.shadowColor='#FFF3A0'; ctx.shadowBlur=9; ctx.fillStyle='#FFF6A0'; ctx.beginPath(); ctx.arc(-34,-31,4,0,Math.PI*2); ctx.arc(34,-31,4,0,Math.PI*2); ctx.fill(); ctx.restore();
+  ctx.fillStyle='#FFF7D6'; ctx.font='700 10px Manrope,sans-serif'; ctx.textAlign='center'; ctx.fillText('Local bus',0,25);
+  ctx.restore();
+}
+function drawFake(x,y){
+  ctx.save(); ctx.translate(x,y); shadow3D(44,20,7,.45);
+  box3D(-46,-21,92,42,10,'#5A1220','#2A0810',4);
+  ctx.strokeStyle='#FF2E4D'; ctx.lineWidth=1.6; ctx.beginPath(); ctx.roundRect(-46,-25,92,42,10); ctx.stroke();
+  ctx.fillStyle='#FF8496'; ctx.font='700 9.5px "JetBrains Mono",monospace'; ctx.textAlign='center'; ctx.fillText('⚠ HALLUCINATION',0,-8);
+  ctx.fillStyle='#FFFFFF'; ctx.font='600 8px monospace'; ctx.fillText('FAKE INFO',0,7);
+  ctx.restore();
+}
+function drawCity(){
+  var bh=104, off=roadOffset%bh;
+  for(var side=0; side<2; side++){
+    var bx= side===0?0:490, bw=70;
+    for(var y=-bh+off, idx=0; y<H+bh; y+=bh, idx++){
+      var seed=(idx*7+(side?13:3)+Math.floor(roadOffset/bh));
+      var cols=['#1A2030','#221A2E','#16261F','#2A1E1A'];
+      var dark=['#0D1119','#130D1B','#0C1712','#17100C'];
+      var c=Math.abs(seed)%4;
+      // pavement slab + building shadow on the street edge
+      ctx.fillStyle='#0A0C12'; ctx.fillRect(bx,y,bw,bh);
+      ctx.fillStyle='rgba(0,0,0,.5)'; ctx.fillRect(side===0?bw-9:bx, y, 9, bh-5);
+      // extruded side face (the 3D step out toward the road)
+      ctx.fillStyle=dark[c]; ctx.fillRect(side===0?bw-13:bx, y+4, 13, bh-9);
+      // front face with a vertical light gradient
+      var fg=ctx.createLinearGradient(bx,y,bx,y+bh);
+      fg.addColorStop(0,cols[c]); fg.addColorStop(1,'#0B0E16');
+      ctx.fillStyle=fg; ctx.fillRect(bx,y,bw-13,bh-5);
+      ctx.fillStyle='rgba(255,255,255,.10)'; ctx.fillRect(bx,y,bw-13,2);
+      // windows, recessed with lit glow
+      for(var wy=0; wy<4; wy++) for(var wx=0; wx<3; wx++){
+        var on=((seed*31+wy*7+wx*13)%5)<2;
+        var wxp=bx+8+wx*17, wyp=y+10+wy*22;
+        ctx.fillStyle='rgba(0,0,0,.45)'; ctx.fillRect(wxp-1,wyp-1,12,14);
+        if(on){ ctx.save(); ctx.shadowColor='rgba(255,190,60,.8)'; ctx.shadowBlur=6; ctx.fillStyle='rgba(255,205,80,.92)'; ctx.fillRect(wxp,wyp,10,12); ctx.restore(); ctx.fillStyle='rgba(255,255,255,.35)'; ctx.fillRect(wxp,wyp,10,4); }
+        else { ctx.fillStyle='rgba(160,200,255,.10)'; ctx.fillRect(wxp,wyp,10,12); }
+      }
+      // rooftop edge highlight
+      ctx.fillStyle='rgba(140,190,255,.16)'; ctx.fillRect(bx,y,bw-13,1.5);
+    }
+  }
+  // street lamps: post, glowing head, pool of light on the wet road
+  var lampGap=170, loff=roadOffset%lampGap;
+  for(var ly=-lampGap+loff; ly<H+lampGap; ly+=lampGap){
+    [64,496].forEach(function(lx){
+      ctx.save(); ctx.globalCompositeOperation='lighter';
+      var pool=ctx.createRadialGradient(lx,ly,2,lx,ly,52);
+      pool.addColorStop(0,'rgba(255,205,90,.16)'); pool.addColorStop(1,'rgba(255,205,90,0)');
+      ctx.fillStyle=pool; ctx.beginPath(); ctx.ellipse(lx,ly,52,34,0,0,Math.PI*2); ctx.fill(); ctx.restore();
+      ctx.fillStyle='#39415A'; ctx.fillRect(lx-1.5,ly-7,3,14);
+      ctx.save(); ctx.shadowColor='#FFD76A'; ctx.shadowBlur=13; ctx.fillStyle='#FFE9A8'; ctx.beginPath(); ctx.arc(lx,ly-8,4,0,Math.PI*2); ctx.fill(); ctx.restore();
+    });
+  }
+}
+function draw(){
+  ctx.clearRect(0,0,W,H);
+  ctx.save();
+  if(shake>0){ ctx.translate((Math.random()-0.5)*shake,(Math.random()-0.5)*shake); shake*=0.85; if(shake<0.5) shake=0; }
+  var sky=ctx.createLinearGradient(0,0,0,H); sky.addColorStop(0,'#141A2C'); sky.addColorStop(1,'#0B0E18');
+  ctx.fillStyle=sky; ctx.fillRect(0,0,W,H);
+  drawCity();
+  // road body: layered asphalt with a raised centre crown
+  var rg=ctx.createLinearGradient(70,0,490,0);
+  rg.addColorStop(0,'#1B1F2C'); rg.addColorStop(.12,'#272C3E'); rg.addColorStop(.5,'#343B52'); rg.addColorStop(.88,'#272C3E'); rg.addColorStop(1,'#191D29');
+  ctx.fillStyle=rg; ctx.fillRect(70,0,420,H);
+  // kerbs: alternating red / white blocks scrolling with the road
+  var spd= state==='playing' ? speed+(boost>0?1.8:0) : ((state==='levelpause'||state==='paused') ? 0 : 0.7);
+  roadOffset=(roadOffset+spd)%100000;
+  var kb=26, koff=roadOffset%kb;
+  for(var ky=-kb+koff; ky<H+kb; ky+=kb){
+    var alt=Math.round((ky-koff)/kb)%2===0;
+    ctx.fillStyle= alt?'#C62F45':'#D8DCE6'; ctx.fillRect(70,ky,9,kb-2); ctx.fillRect(481,ky,9,kb-2);
+    ctx.fillStyle='rgba(255,255,255,.22)'; ctx.fillRect(70,ky,9,3); ctx.fillRect(481,ky,9,3);
+    ctx.fillStyle='rgba(0,0,0,.3)'; ctx.fillRect(70,ky+kb-5,9,3); ctx.fillRect(481,ky+kb-5,9,3);
+  }
+  ctx.fillStyle='#FFC91A'; ctx.fillRect(80,0,2.5,H); ctx.fillRect(477.5,0,2.5,H);
+  // wet sheen bands drifting down the asphalt
+  ctx.save(); ctx.beginPath(); ctx.rect(82,0,396,H); ctx.clip();
+  ctx.globalCompositeOperation='lighter';
+  var shOff=(roadOffset*0.6)%260;
+  for(var sy=-260+shOff; sy<H+260; sy+=260){
+    var sh=ctx.createLinearGradient(0,sy,0,sy+110);
+    sh.addColorStop(0,'rgba(140,190,255,0)'); sh.addColorStop(.5,'rgba(140,190,255,.055)'); sh.addColorStop(1,'rgba(140,190,255,0)');
+    ctx.fillStyle=sh; ctx.fillRect(82,sy,396,110);
+  }
+  // puddles with neon reflection
+  var pud=[[150,0],[392,210],[238,430],[430,560],[120,330]];
+  pud.forEach(function(p,i){
+    var py=((p[1]+roadOffset)%(H+160))-80;
+    ctx.fillStyle='rgba(120,180,255,.10)'; ctx.beginPath(); ctx.ellipse(p[0],py,44,11,0,0,Math.PI*2); ctx.fill();
+    ctx.fillStyle='rgba(255,120,190,.07)'; ctx.beginPath(); ctx.ellipse(p[0],py,30,6,0,0,Math.PI*2); ctx.fill();
+    ctx.strokeStyle='rgba(190,225,255,.20)'; ctx.lineWidth=1; ctx.beginPath(); ctx.ellipse(p[0],py,44,11,0,0,Math.PI*2); ctx.stroke();
+  });
+  ctx.restore();
+  // lane dashes: chunky, lit, with a soft reflection under each
+  var lo=roadOffset%64;
+  for(var y=-64+lo; y<H; y+=64){
+    [215,345].forEach(function(lx){
+      ctx.fillStyle='rgba(160,210,255,.10)'; ctx.beginPath(); ctx.ellipse(lx+2,y+22,9,15,0,0,Math.PI*2); ctx.fill();
+      var dg=ctx.createLinearGradient(lx,y,lx,y+30); dg.addColorStop(0,'#F4F7FF'); dg.addColorStop(1,'#B9C4DC');
+      ctx.fillStyle=dg; ctx.beginPath(); ctx.roundRect(lx-2.5,y,5,30,2.5); ctx.fill();
+    });
+  }
+  if(boost>0 && state==='playing'){
+    ctx.save(); ctx.strokeStyle='rgba(190,225,255,.20)'; ctx.lineWidth=2; ctx.beginPath();
+    for(var bxi=0;bxi<9;bxi++){ var bx2=92+((bxi*53+frame*7)%376); ctx.moveTo(bx2,(frame*22+bxi*97)%H); ctx.lineTo(bx2,(frame*22+bxi*97)%H+36); }
+    ctx.stroke(); ctx.restore();
+  }
+  scenery.forEach(function(s){
+    var x= s.side===0?35:525;
+    ctx.save(); ctx.translate(x,s.y);
+    ctx.fillStyle='rgba(0,0,0,.4)'; ctx.beginPath(); ctx.ellipse(4,26,26,7,0,0,Math.PI*2); ctx.fill();
+    ctx.fillStyle='#2A3044'; ctx.fillRect(-2,14,4,16);
+    ctx.fillStyle='#05060B'; ctx.beginPath(); ctx.roundRect(-27,-18,54,40,9); ctx.fill();
+    ctx.shadowColor=s.col; ctx.shadowBlur=14; ctx.fillStyle='#101322'; ctx.strokeStyle=s.col; ctx.lineWidth=2;
+    ctx.beginPath(); ctx.roundRect(-27,-24,54,40,9); ctx.fill(); ctx.stroke(); ctx.shadowBlur=0;
+    ctx.fillStyle='rgba(255,255,255,.14)'; ctx.beginPath(); ctx.roundRect(-24,-22,48,9,4); ctx.fill();
+    ctx.font='16px sans-serif'; ctx.textAlign='center'; ctx.fillText(s.emo,0,-6);
+    ctx.fillStyle='#FFFFFF'; ctx.font='700 9.5px "JetBrains Mono",monospace'; ctx.shadowColor='rgba(0,0,0,.8)'; ctx.shadowBlur=4; ctx.fillText(s.txt,0,9); ctx.shadowBlur=0;
+    ctx.restore();
+  });
+  items.forEach(function(it){
+    if(it.type==='rickshaw'){ drawRickshaw(it.x,it.y); return; }
+    if(it.type==='cng'){ drawCNG(it.x,it.y); return; }
+    if(it.type==='bus'){ drawBus(it.x,it.y); return; }
+    if(it.type==='bad'){ drawFake(it.x,it.y); return; }
+    ctx.save(); ctx.translate(it.x,it.y);
+    if(it.type==='good'){
+      ctx.fillStyle='rgba(0,0,0,.4)'; ctx.beginPath(); ctx.ellipse(4,10,44,10,0,0,Math.PI*2); ctx.fill();
+      ctx.save(); ctx.shadowColor='#00E5B0'; ctx.shadowBlur=13;
+      ctx.fillStyle='#065F46'; ctx.beginPath(); ctx.roundRect(-46,-13,92,32,999); ctx.fill(); ctx.restore();
+      var pg=ctx.createLinearGradient(0,-19,0,8); pg.addColorStop(0,'#2EE6B5'); pg.addColorStop(.55,'#00B98A'); pg.addColorStop(1,'#008F6B');
+      ctx.fillStyle=pg; ctx.beginPath(); ctx.roundRect(-46,-19,92,32,999); ctx.fill();
+      ctx.fillStyle='rgba(255,255,255,.38)'; ctx.beginPath(); ctx.roundRect(-38,-16,76,9,999); ctx.fill();
+      ctx.strokeStyle='rgba(255,255,255,.4)'; ctx.lineWidth=1; ctx.beginPath(); ctx.roundRect(-45.5,-18.5,91,31,999); ctx.stroke();
+      ctx.fillStyle='#fff'; ctx.font='700 11.5px "JetBrains Mono",monospace'; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.shadowColor='rgba(0,0,0,.65)'; ctx.shadowBlur=4; ctx.fillText('✦ '+it.label,0,-2); ctx.shadowBlur=0;
+    } else if(it.type==='cha'){
+      ctx.fillStyle='rgba(0,0,0,.4)'; ctx.beginPath(); ctx.ellipse(4,10,24,8,0,0,Math.PI*2); ctx.fill();
+      ctx.fillStyle='#B97E00'; ctx.beginPath(); ctx.ellipse(0,3,24,24,0,0,Math.PI*2); ctx.fill();
+      var cg2=ctx.createRadialGradient(-8,-10,3,0,0,24); cg2.addColorStop(0,'#FFE98A'); cg2.addColorStop(.6,'#FFC91A'); cg2.addColorStop(1,'#E89B00');
+      ctx.fillStyle=cg2; ctx.beginPath(); ctx.arc(0,0,24,0,Math.PI*2); ctx.fill();
+      ctx.strokeStyle='#FF7A00'; ctx.lineWidth=2.5; ctx.stroke();
+      ctx.fillStyle='rgba(255,255,255,.45)'; ctx.beginPath(); ctx.ellipse(-8,-10,8,5,-0.6,0,Math.PI*2); ctx.fill();
+      ctx.font='18px sans-serif'; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText('🍵',0,1);
+    }
+    ctx.restore();
+  });
+  particles=particles.filter(function(p){ return p.life>0; });
+  particles.forEach(function(p){ p.x+=p.vx; p.y+=p.vy; p.vy+=0.18; p.life--; ctx.globalAlpha=Math.max(0,p.life/20); ctx.fillStyle=p.color; ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2); ctx.fill(); ctx.globalAlpha=1; });
+  playerX += (laneX[playerLane]-playerX)*0.22;
+  drawPlayer(playerX,545);
+  ctx.restore();
+  ctx.strokeStyle='rgba(190,220,255,.26)'; ctx.lineWidth=1.1; ctx.beginPath();
+  rain.forEach(function(d){ ctx.moveTo(d.x,d.y); ctx.lineTo(d.x-2.5,d.y+d.l); });
+  ctx.stroke();
+  // cinematic vignette + top light for depth
+  var vg=ctx.createRadialGradient(280,300,190,280,320,470);
+  vg.addColorStop(0,'rgba(0,0,0,0)'); vg.addColorStop(1,'rgba(2,3,8,.42)');
+  ctx.fillStyle=vg; ctx.fillRect(0,0,W,H);
+  var tg=ctx.createLinearGradient(0,0,0,90); tg.addColorStop(0,'rgba(120,170,255,.07)'); tg.addColorStop(1,'rgba(120,170,255,0)');
+  ctx.fillStyle=tg; ctx.fillRect(0,0,W,90);
+  if(state==='playing'){ ctx.fillStyle='rgba(10,10,20,.8)'; ctx.beginPath(); ctx.roundRect(190,12,180,28,999); ctx.fill(); ctx.fillStyle='#FFFFFF'; ctx.font='700 14px Manrope,sans-serif'; ctx.textAlign='center'; ctx.fillText('📍 '+LEVELS[areaIdx],280,30); }
+}
+function loop(){
+  frame++;
+  var spd=speed+(boost>0?1.8:0);
+  rain.forEach(function(d){ d.y+=d.s; d.x-=1; if(d.y>H){ d.y=-20; d.x=Math.random()*(W+40); } });
+  if(state==='playing'){
+    if(invuln>0) invuln--;
+    if(boost>0) boost--;
+    spawnTimer--;
+    if(spawnTimer<=0){ spawn(); spawnTimer=Math.max(72, 92-areaIdx*3); }
+    items.forEach(function(it){ it.y+=spd; });
+    scenery.forEach(function(s){ s.y+=spd; });
+    items=items.filter(function(it){
+      if(it.y>560 && it.y<625 && Math.abs(it.x-playerX)<46){ hitItem(it); return false; }
+      return it.y<H+64;
+    });
+    scenery=scenery.filter(function(s){ return s.y<H+64; });
+    if(frame%50===0){ score+=5; areaCheck(); }
+  } else if(state!=='levelpause' && state!=='paused') {
+    scenery.forEach(function(s){ s.y+=0.7; });
+    scenery=scenery.filter(function(s){ return s.y<H+64; });
+    if(state==='idle' && frame%110===0){ var s=signWords[Math.floor(Math.random()*signWords.length)]; scenery.push({side:Math.random()<0.5?0:1, y:-60, txt:s[0], emo:s[1], col:s[2]}); }
+  }
+  draw(); requestAnimationFrame(loop);
+}
+function move(d){ if(state!=='playing') return; playerLane=Math.max(0, Math.min(2, playerLane+d)); bell(); }
+function doBoost(){ if(state!=='playing') return; boost=70; showToast('Short boost'); bell(); }
+document.getElementById('startBtn').onclick=startGame;
+document.getElementById('restartBtn').onclick=startGame;
+document.getElementById('continueBtn').onclick=resumeFromLevelPause;
+document.getElementById('leftBtn').onclick=function(){ move(-1); };
+document.getElementById('rightBtn').onclick=function(){ move(1); };
+document.getElementById('boostBtn').onclick=doBoost;
+document.getElementById('pauseBtn').onclick=function(e){ if(state==='levelpause'){ showToast('Read both sides, then tap Continue driving'); return; } if(state==='playing'){ state='paused'; e.target.textContent='Resume'; } else if(state==='paused'){ state='playing'; e.target.textContent='Pause'; } };
+document.getElementById('soundBtn').onclick=function(e){ soundOn=!soundOn; e.target.textContent= soundOn?'Sound: On':'Sound: Off'; if(soundOn) bell(); };
+window.addEventListener('keydown', function(e){
+  // Never steal keys while the player is typing in a form field (name,
+  // WhatsApp number, email): Space must reach the input, or "Site Test"
+  // becomes "SiteTest" and the game restarts/boosts instead.
+  var t=e.target;
+  if(t && (t.tagName==='INPUT' || t.tagName==='TEXTAREA' || t.tagName==='SELECT' || t.isContentEditable)) return;
+  if(state==='levelpause'){
+    if(e.key===' ' || e.key==='Enter'){ e.preventDefault(); resumeFromLevelPause(); }
+    return;
+  }
+  if(e.key==='ArrowLeft' || e.key==='a') move(-1);
+  if(e.key==='ArrowRight' || e.key==='d') move(1);
+  if(e.key===' '){ e.preventDefault(); if(state==='idle' || state==='over') startGame(); else doBoost(); }
+});
+var tx=null, stage=document.getElementById('stage');
+stage.addEventListener('touchstart', function(e){ tx=e.touches[0].clientX; }, {passive:true});
+stage.addEventListener('touchend', function(e){ if(tx===null) return; var dx=e.changedTouches[0].clientX-tx; if(Math.abs(dx)>28) move(dx>0?1:-1); tx=null; }, {passive:true});
+updateHUD(); loop();
+</script>
+</body>
+</html>

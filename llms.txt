@@ -1,0 +1,12 @@
+# Gamified Portfolio
+
+> A personal website that is a game, not a CV. Visitors play 7 levels, meet the person one fact at a time, unlock 7 copyable prompt gifts, and win the person's WhatsApp and email at the finish. One HTML file, no build step, free on GitHub Pages.
+
+## Live example
+
+- https://farhanhabibfaraz.github.io/prompt-racer/ , the personal website of Mohammad Farhan Habib Faraz, Senior Prompt Engineer and Prompt Team Lead at PowerinAI.
+
+## Make it yours
+
+- Edit the 7 places listed in README.md, or paste prompts/one-shot-prompt.md into any AI chat with index.html attached.
+- Docs: docs/GETTING_STARTED.md, docs/CUSTOMIZE.md
